@@ -1,40 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+📘 Interactive Economics Study Tool (NotebookLM-Inspired MVP)
 
-## Getting Started
+An interactive, AI-powered study assistant built using Next.js and Google Gemini API.
+This MVP reimagines the learning experience by combining an audio-enabled teacher-student chat with video summaries and exam tips — inspired by Google’s NotebookLM.
 
-First, run the development server:
+🎯 Objective
 
-```bash
+To create a NotebookLM-style study tool based on the provided AQA Economics – Oligopoly chapter and two YouTube videos.
+Students can ask questions, hear answers in audio, and review concise summaries of key topics.
+
+✨ Features
+🧩 1. Interactive Teacher–Student Dialogue
+
+Chat interface where students can type or speak questions.
+
+AI teacher answers clearly and plays the response out loud using browser speech synthesis.
+
+Error handling for quota or network issues with friendly fallback messages.
+
+🎧 2. Audio Mode
+
+Every AI answer is spoken aloud to simulate a real tutoring session.
+
+🎥 3. Video Summaries
+
+Notes and exam tips extracted from the two provided YouTube videos:
+
+Video 1 – Oligopoly Features
+
+Video 2 – Behaviour and Kinked Demand Curve
+
+📚 4. Context-Based Learning
+
+The system references real content from:
+
+data/chapter_oligopoly.txt (extracted from the provided PDF)
+
+data/video_notes.txt (summarised transcripts)
+
+Gemini is instructed to answer only from this material for authenticity.
+
+🧠 5. NotebookLM-Inspired Experience
+
+The AI acts like a personalised teacher trained on the given study resources.
+
+Each answer ends with a question or insight to encourage deeper understanding.
+
+🛠️ Tech Stack
+Layer Technology
+Frontend Next.js (React + TypeScript)
+Styling Tailwind CSS
+Backend Next.js API Routes (Node.js)
+AI Model Google Gemini API (@google/generative-ai)
+Voice Web Speech API (text-to-speech)
+Deployment Vercel
+Data Local .txt files for chapter and video notes
+⚙️ Setup Instructions
+1️⃣ Clone the Repository
+git clone https://github.com/your-username/study-tool.git
+cd study-tool
+
+2️⃣ Install Dependencies
+npm install
+
+3️⃣ Add Your API Key
+
+Create a file named .env.local in the root directory and add:
+
+GEMINI_API_KEY=your_gemini_api_key_here
+
+(You can generate one free from Google AI Studio
+)
+
+4️⃣ Run the Development Server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000/study
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+📂 Project Structure
+study-tool/
+├─ pages/
+│ ├─ index.tsx → Landing page
+│ ├─ study.tsx → Interactive chat interface
+│ └─ api/
+│ └─ ask.ts → Handles AI queries with Gemini
+├─ data/
+│ ├─ chapter_oligopoly.txt → Extracted textbook content
+│ └─ video_notes.txt → Summaries and exam tips
+├─ public/
+├─ styles/
+├─ .env.local.example
+└─ README.md
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+⚠️ Note on API Quota
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+This project uses the Google Gemini API for AI responses.
+My personal free-tier quota is currently exhausted, so the deployed version may display a message like:
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+“The AI tutor ran out of free quota on my account 😅 — but the feature works!
+Please add your own GEMINI_API_KEY to test with full AI responses.”
 
-## Learn More
+To test with your own key:
 
-To learn more about Next.js, take a look at the following resources:
+Get an API key from Google AI Studio
+.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+Create a .env.local file in the project root.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add:
 
-## Deploy on Vercel
+GEMINI_API_KEY=your_own_key_here
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Restart the dev server with npm run dev.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+🚀 Deployment
+
+Easiest method:
+
+Push your project to a public GitHub repo.
+
+Connect it to Vercel
+.
+
+Add the environment variable GEMINI_API_KEY in Vercel → Project → Settings → Environment Variables.
+
+Deploy — your live demo link will look like:
+
+https://study-tool-yourname.vercel.app
+
+🧾 Example Prompts to Try
+Type Example Question
+Concept “Explain the kinked demand curve in oligopoly.”
+Exam “Give me short exam tips for oligopoly.”
+Application “Why do firms in oligopoly avoid price wars?”
+Video “Summarise the second video on oligopoly behaviour.”
+🧑‍💻 Author
+
+Shriram Kulkarni
+
+Built as part of an internship assignment demonstrating practical use of LLMs in education.
